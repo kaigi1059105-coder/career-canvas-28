@@ -4,8 +4,11 @@ export function ThemeInitScript() {
       dangerouslySetInnerHTML={{
         __html: `
 try {
-  var theme = window.localStorage.getItem("career-canvas-bg-theme");
-  if (theme) document.documentElement.dataset.bgTheme = theme;
+  var t = window.localStorage.getItem("career-canvas-bg-theme");
+  if (t) document.documentElement.dataset.bgTheme = t;
+  var m = window.localStorage.getItem("career-canvas-color-mode");
+  var dark = m === "dark" || (m !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.classList.toggle("dark", dark);
 } catch (_) {}
         `.trim(),
       }}

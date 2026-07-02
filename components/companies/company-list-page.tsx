@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AlertCircle, Building2, CalendarClock, Columns3, Flame, Table2, UserRoundCheck, type LucideIcon } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 
 import { CompanyKanban } from "@/components/companies/company-kanban";
@@ -60,6 +60,8 @@ type ViewMode = "table" | "kanban";
 
 export function CompanyListPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const openAddDialogOnLoad = searchParams.get("new") === "1";
   const [companies, setCompanies] = useState<CompanyListItem[]>([]);
   const [userId, setUserId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -293,13 +295,13 @@ export function CompanyListPage() {
     <section className="space-y-5">
       <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
         <div>
-          <p className="text-sm font-medium text-blue-700">Companies</p>
+          <p className="text-sm font-medium text-primary">Companies</p>
           <h2 className="mt-1 text-2xl font-semibold tracking-tight text-slate-950 md:text-3xl">企業一覧</h2>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
             今対応すべき順に並べて、締切・選考状況・NEXTアクションを軽く確認できます。
           </p>
         </div>
-        <QuickAddCompanyDialog onCreate={handleCreate} triggerClassName="w-full md:w-auto" />
+        <QuickAddCompanyDialog defaultOpen={openAddDialogOnLoad} onCreate={handleCreate} triggerClassName="w-full md:w-auto" />
       </div>
 
       {configError ? (

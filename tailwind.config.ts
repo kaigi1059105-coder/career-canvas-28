@@ -1,5 +1,16 @@
 import type { Config } from "tailwindcss";
 
+// slate / white / 主要アクセント色はCSS変数（globals.css）を参照する。
+// .dark でスケールが反転するため、既存の bg-white / text-slate-900 などの
+// クラスがそのままダークモード対応になる。
+const shades = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"] as const;
+
+function varScale(hue: string) {
+  return Object.fromEntries(
+    shades.map((shade) => [shade, `rgb(var(--cc-${hue}-${shade}) / <alpha-value>)`]),
+  );
+}
+
 const config: Config = {
   darkMode: ["class"],
   content: [
@@ -10,6 +21,15 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        white: "rgb(var(--cc-white) / <alpha-value>)",
+        slate: varScale("slate"),
+        blue: varScale("blue"),
+        emerald: varScale("emerald"),
+        amber: varScale("amber"),
+        red: varScale("red"),
+        violet: varScale("violet"),
+        rose: varScale("rose"),
+        indigo: varScale("indigo"),
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -46,6 +66,8 @@ const config: Config = {
         sm: "calc(var(--radius) - 4px)",
       },
       boxShadow: {
+        card: "var(--shadow-card)",
+        pop: "var(--shadow-pop)",
         canvas: "0 18px 45px rgba(15, 23, 42, 0.08)",
       },
     },

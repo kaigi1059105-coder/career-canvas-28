@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Building2, Plus, Search } from "lucide-react";
+import { Plus } from "lucide-react";
 
 import { LogoutButton } from "@/components/auth/logout-button";
-import { BackgroundThemeControl } from "@/components/layout/background-theme-control";
+import { BackgroundThemeControl, ThemeModeToggle } from "@/components/layout/background-theme-control";
 import { Button } from "@/components/ui/button";
 
 const titleByPath = [
@@ -26,40 +26,33 @@ export function TopNav() {
   const current = titleByPath.find((item) => pathname === item.path || pathname.startsWith(`${item.path}/`));
 
   return (
-    <header className="sticky top-0 z-20 border-b border-slate-200/80 bg-[var(--app-bg-soft)] backdrop-blur">
-      <div className="flex h-16 items-center justify-between gap-3 px-3 sm:px-4 md:h-20 md:px-8">
+    <header className="sticky top-0 z-20 border-b border-slate-200/70 bg-[var(--app-bg-soft)] backdrop-blur-md">
+      <div className="flex h-14 items-center justify-between gap-3 px-3 sm:px-4 md:h-16 md:px-8">
         <div className="min-w-0">
           <div className="flex items-center gap-2 md:hidden">
-            <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-slate-950 text-[11px] font-bold text-white">28</span>
-            <span className="text-xs font-semibold text-slate-500">Career Canvas 28</span>
+            <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 text-[10px] font-bold text-[#fff]">
+              28
+            </span>
+            <span className="text-[11px] font-semibold text-slate-500">Career Canvas</span>
           </div>
-          <h1 className="truncate text-base font-semibold tracking-normal text-slate-950 sm:text-lg md:text-xl">
+          <h1 className="truncate text-base font-semibold tracking-tight text-slate-950 md:text-lg">
             {current?.title ?? "就活管理OS"}
           </h1>
-          <p className="mt-0.5 hidden text-sm text-slate-500 md:block">{current?.subtitle ?? "28卒サマーインターン管理"}</p>
+          <p className="mt-0.5 hidden truncate text-[13px] text-slate-500 lg:block">
+            {current?.subtitle ?? "28卒サマーインターン管理"}
+          </p>
         </div>
-        <div className="flex items-center gap-2">
-          <BackgroundThemeControl />
-          <Button asChild className="hidden md:inline-flex" variant="outline">
-            <Link href="/companies">
-              <Search className="h-4 w-4" />
-              企業を探す
-            </Link>
-          </Button>
-          <Button asChild className="hidden sm:inline-flex">
-            <Link href="/companies">
+        <div className="flex shrink-0 items-center gap-1.5">
+          <ThemeModeToggle />
+          <BackgroundThemeControl className="hidden sm:block" />
+          <div className="mx-1 hidden h-5 w-px bg-slate-200 sm:block" />
+          <Button asChild size="sm">
+            <Link href="/companies?new=1">
               <Plus className="h-4 w-4" />
               <span className="hidden sm:inline">企業追加</span>
             </Link>
           </Button>
-          <div className="hidden md:block">
-            <LogoutButton />
-          </div>
-          <Button asChild className="md:hidden" size="icon" variant="outline">
-            <Link href="/companies" title="企業一覧">
-              <Building2 className="h-4 w-4" />
-            </Link>
-          </Button>
+          <LogoutButton className="md:hidden" iconOnly variant="ghost" />
         </div>
       </div>
     </header>
