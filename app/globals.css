@@ -2,67 +2,313 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  Career Canvas 28 デザイントークン
+  - slate / white / 主要アクセント色はすべてCSS変数経由で参照される（tailwind.config.ts参照）
+  - .dark クラスで各スケールが反転し、アプリ全体が一括でダークモードになる
+  - data-bg-theme はページ背景の色味（ティント）を切り替える
+*/
+
 :root {
-  --background: 210 40% 98%;
-  --foreground: 222 47% 11%;
+  color-scheme: light;
+
+  /* semantic tokens (shadcn互換) */
+  --background: 220 20% 97%;
+  --foreground: 224 40% 12%;
   --card: 0 0% 100%;
-  --card-foreground: 222 47% 11%;
-  --primary: 221 83% 53%;
+  --card-foreground: 224 40% 12%;
+  --primary: 243 75% 59%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 210 40% 96%;
-  --secondary-foreground: 222 47% 11%;
-  --muted: 210 40% 96%;
-  --muted-foreground: 215 16% 47%;
-  --accent: 210 40% 96%;
-  --accent-foreground: 222 47% 11%;
-  --destructive: 0 84% 60%;
+  --secondary: 220 18% 95%;
+  --secondary-foreground: 224 40% 12%;
+  --muted: 220 18% 95%;
+  --muted-foreground: 222 14% 46%;
+  --accent: 239 84% 96%;
+  --accent-foreground: 243 60% 42%;
+  --destructive: 0 74% 51%;
   --destructive-foreground: 0 0% 100%;
-  --border: 214 32% 91%;
-  --input: 214 32% 91%;
-  --ring: 221 83% 53%;
-  --radius: 0.875rem;
-  --app-bg: #f8fafc;
-  --app-bg-soft: rgba(248, 250, 252, 0.92);
-  --app-sidebar-bg: rgba(255, 255, 255, 0.96);
-  --app-bottom-bg: rgba(255, 255, 255, 0.96);
-  --app-active-bg: #eff6ff;
-  --app-active-text: #1d4ed8;
+  --border: 220 16% 90%;
+  --input: 220 16% 88%;
+  --ring: 243 75% 59%;
+  --radius: 0.75rem;
+
+  /* neutral scale (light) */
+  --cc-white: 255 255 255;
+  --cc-slate-50: 248 250 252;
+  --cc-slate-100: 241 245 249;
+  --cc-slate-200: 226 232 240;
+  --cc-slate-300: 203 213 225;
+  --cc-slate-400: 148 163 184;
+  --cc-slate-500: 100 116 139;
+  --cc-slate-600: 71 85 105;
+  --cc-slate-700: 51 65 85;
+  --cc-slate-800: 30 41 59;
+  --cc-slate-900: 15 23 42;
+  --cc-slate-950: 2 6 23;
+
+  /* accent scales (light) */
+  --cc-blue-50: 239 246 255;
+  --cc-blue-100: 219 234 254;
+  --cc-blue-200: 191 219 254;
+  --cc-blue-300: 147 197 253;
+  --cc-blue-400: 96 165 250;
+  --cc-blue-500: 59 130 246;
+  --cc-blue-600: 37 99 235;
+  --cc-blue-700: 29 78 216;
+  --cc-blue-800: 30 64 175;
+  --cc-blue-900: 30 58 138;
+  --cc-blue-950: 23 37 84;
+  --cc-emerald-50: 236 253 245;
+  --cc-emerald-100: 209 250 229;
+  --cc-emerald-200: 167 243 208;
+  --cc-emerald-300: 110 231 183;
+  --cc-emerald-400: 52 211 153;
+  --cc-emerald-500: 16 185 129;
+  --cc-emerald-600: 5 150 105;
+  --cc-emerald-700: 4 120 87;
+  --cc-emerald-800: 6 95 70;
+  --cc-emerald-900: 6 78 59;
+  --cc-emerald-950: 2 44 34;
+  --cc-amber-50: 255 251 235;
+  --cc-amber-100: 254 243 199;
+  --cc-amber-200: 253 230 138;
+  --cc-amber-300: 252 211 77;
+  --cc-amber-400: 251 191 36;
+  --cc-amber-500: 245 158 11;
+  --cc-amber-600: 217 119 6;
+  --cc-amber-700: 180 83 9;
+  --cc-amber-800: 146 64 14;
+  --cc-amber-900: 120 53 15;
+  --cc-amber-950: 69 26 3;
+  --cc-red-50: 254 242 242;
+  --cc-red-100: 254 226 226;
+  --cc-red-200: 254 202 202;
+  --cc-red-300: 252 165 165;
+  --cc-red-400: 248 113 113;
+  --cc-red-500: 239 68 68;
+  --cc-red-600: 220 38 38;
+  --cc-red-700: 185 28 28;
+  --cc-red-800: 153 27 27;
+  --cc-red-900: 127 29 29;
+  --cc-red-950: 69 10 10;
+  --cc-violet-50: 245 243 255;
+  --cc-violet-100: 237 233 254;
+  --cc-violet-200: 221 214 254;
+  --cc-violet-300: 196 181 253;
+  --cc-violet-400: 167 139 250;
+  --cc-violet-500: 139 92 246;
+  --cc-violet-600: 124 58 237;
+  --cc-violet-700: 109 40 217;
+  --cc-violet-800: 91 33 182;
+  --cc-violet-900: 76 29 149;
+  --cc-violet-950: 46 16 101;
+  --cc-rose-50: 255 241 242;
+  --cc-rose-100: 255 228 230;
+  --cc-rose-200: 254 205 211;
+  --cc-rose-300: 253 164 175;
+  --cc-rose-400: 251 113 133;
+  --cc-rose-500: 244 63 94;
+  --cc-rose-600: 225 29 72;
+  --cc-rose-700: 190 18 60;
+  --cc-rose-800: 159 18 57;
+  --cc-rose-900: 136 19 55;
+  --cc-rose-950: 76 5 25;
+  --cc-indigo-50: 238 242 255;
+  --cc-indigo-100: 224 231 255;
+  --cc-indigo-200: 199 210 254;
+  --cc-indigo-300: 165 180 252;
+  --cc-indigo-400: 129 140 248;
+  --cc-indigo-500: 99 102 241;
+  --cc-indigo-600: 79 70 229;
+  --cc-indigo-700: 67 56 202;
+  --cc-indigo-800: 55 48 163;
+  --cc-indigo-900: 49 46 129;
+  --cc-indigo-950: 30 27 75;
+
+  /* app chrome */
+  --app-bg: #f5f6f8;
+  --app-bg-soft: rgba(245, 246, 248, 0.86);
+  --app-bottom-bg: rgba(255, 255, 255, 0.92);
+
+  /* サイドバーはライト/ダーク共通でダーク（Slack風） */
+  --sidebar-bg: #15171f;
+  --sidebar-bg-deep: #101219;
+  --sidebar-border: rgba(255, 255, 255, 0.06);
+  --sidebar-fg: rgba(233, 236, 244, 0.92);
+  --sidebar-muted: rgba(148, 155, 176, 0.95);
+  --sidebar-hover: rgba(255, 255, 255, 0.055);
+  --sidebar-active-bg: rgba(99, 102, 241, 0.22);
+  --sidebar-active-fg: #ffffff;
+
+  --shadow-card: 0 1px 2px rgba(16, 20, 32, 0.05), 0 1px 3px rgba(16, 20, 32, 0.04);
+  --shadow-pop: 0 4px 16px rgba(16, 20, 32, 0.1), 0 2px 4px rgba(16, 20, 32, 0.06);
 }
 
-html[data-bg-theme="mint"] {
-  --app-bg: #f3fbf7;
-  --app-bg-soft: rgba(243, 251, 247, 0.92);
-  --app-sidebar-bg: rgba(255, 255, 255, 0.94);
-  --app-bottom-bg: rgba(255, 255, 255, 0.94);
-  --app-active-bg: #dcfce7;
-  --app-active-text: #047857;
+.dark {
+  color-scheme: dark;
+
+  --background: 225 22% 8%;
+  --foreground: 222 30% 94%;
+  --card: 224 20% 11%;
+  --card-foreground: 222 30% 94%;
+  --primary: 239 84% 67%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 224 16% 15%;
+  --secondary-foreground: 222 30% 94%;
+  --muted: 224 16% 15%;
+  --muted-foreground: 222 12% 62%;
+  --accent: 240 30% 20%;
+  --accent-foreground: 236 90% 82%;
+  --destructive: 0 72% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 224 14% 21%;
+  --input: 224 14% 24%;
+  --ring: 239 84% 67%;
+
+  /* neutral scale (dark = 反転 + 彩度調整) */
+  --cc-white: 23 26 34;
+  --cc-slate-50: 30 34 44;
+  --cc-slate-100: 39 44 56;
+  --cc-slate-200: 52 58 74;
+  --cc-slate-300: 68 76 96;
+  --cc-slate-400: 116 125 148;
+  --cc-slate-500: 144 153 176;
+  --cc-slate-600: 170 178 200;
+  --cc-slate-700: 195 202 220;
+  --cc-slate-800: 217 223 237;
+  --cc-slate-900: 233 237 247;
+  --cc-slate-950: 246 248 253;
+
+  /* accent scales (dark = 反転) */
+  --cc-blue-50: 23 37 84;
+  --cc-blue-100: 30 58 138;
+  --cc-blue-200: 30 64 175;
+  --cc-blue-300: 29 78 216;
+  --cc-blue-400: 37 99 235;
+  --cc-blue-500: 59 130 246;
+  --cc-blue-600: 96 165 250;
+  --cc-blue-700: 147 197 253;
+  --cc-blue-800: 191 219 254;
+  --cc-blue-900: 219 234 254;
+  --cc-blue-950: 239 246 255;
+  --cc-emerald-50: 2 44 34;
+  --cc-emerald-100: 6 78 59;
+  --cc-emerald-200: 6 95 70;
+  --cc-emerald-300: 4 120 87;
+  --cc-emerald-400: 5 150 105;
+  --cc-emerald-500: 16 185 129;
+  --cc-emerald-600: 52 211 153;
+  --cc-emerald-700: 110 231 183;
+  --cc-emerald-800: 167 243 208;
+  --cc-emerald-900: 209 250 229;
+  --cc-emerald-950: 236 253 245;
+  --cc-amber-50: 69 26 3;
+  --cc-amber-100: 120 53 15;
+  --cc-amber-200: 146 64 14;
+  --cc-amber-300: 180 83 9;
+  --cc-amber-400: 217 119 6;
+  --cc-amber-500: 245 158 11;
+  --cc-amber-600: 251 191 36;
+  --cc-amber-700: 252 211 77;
+  --cc-amber-800: 253 230 138;
+  --cc-amber-900: 254 243 199;
+  --cc-amber-950: 255 251 235;
+  --cc-red-50: 69 10 10;
+  --cc-red-100: 127 29 29;
+  --cc-red-200: 153 27 27;
+  --cc-red-300: 185 28 28;
+  --cc-red-400: 220 38 38;
+  --cc-red-500: 239 68 68;
+  --cc-red-600: 248 113 113;
+  --cc-red-700: 252 165 165;
+  --cc-red-800: 254 202 202;
+  --cc-red-900: 254 226 226;
+  --cc-red-950: 254 242 242;
+  --cc-violet-50: 46 16 101;
+  --cc-violet-100: 76 29 149;
+  --cc-violet-200: 91 33 182;
+  --cc-violet-300: 109 40 217;
+  --cc-violet-400: 124 58 237;
+  --cc-violet-500: 139 92 246;
+  --cc-violet-600: 167 139 250;
+  --cc-violet-700: 196 181 253;
+  --cc-violet-800: 221 214 254;
+  --cc-violet-900: 237 233 254;
+  --cc-violet-950: 245 243 255;
+  --cc-rose-50: 76 5 25;
+  --cc-rose-100: 136 19 55;
+  --cc-rose-200: 159 18 57;
+  --cc-rose-300: 190 18 60;
+  --cc-rose-400: 225 29 72;
+  --cc-rose-500: 244 63 94;
+  --cc-rose-600: 251 113 133;
+  --cc-rose-700: 253 164 175;
+  --cc-rose-800: 254 205 211;
+  --cc-rose-900: 255 228 230;
+  --cc-rose-950: 255 241 242;
+  --cc-indigo-50: 30 27 75;
+  --cc-indigo-100: 49 46 129;
+  --cc-indigo-200: 55 48 163;
+  --cc-indigo-300: 67 56 202;
+  --cc-indigo-400: 79 70 229;
+  --cc-indigo-500: 99 102 241;
+  --cc-indigo-600: 129 140 248;
+  --cc-indigo-700: 165 180 252;
+  --cc-indigo-800: 199 210 254;
+  --cc-indigo-900: 224 231 255;
+  --cc-indigo-950: 238 242 255;
+
+  --app-bg: #0f1117;
+  --app-bg-soft: rgba(15, 17, 23, 0.82);
+  --app-bottom-bg: rgba(20, 23, 31, 0.94);
+
+  --sidebar-bg: #12141b;
+  --sidebar-bg-deep: #0d0f15;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.32), 0 1px 3px rgba(0, 0, 0, 0.24);
+  --shadow-pop: 0 4px 20px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
-html[data-bg-theme="sky"] {
-  --app-bg: #f4f8ff;
-  --app-bg-soft: rgba(244, 248, 255, 0.92);
-  --app-sidebar-bg: rgba(255, 255, 255, 0.94);
-  --app-bottom-bg: rgba(255, 255, 255, 0.94);
-  --app-active-bg: #dbeafe;
-  --app-active-text: #1d4ed8;
+/* 背景ティント（ライト時） */
+html[data-bg-theme="mint"]:not(.dark) {
+  --app-bg: #f1f9f5;
+  --app-bg-soft: rgba(241, 249, 245, 0.86);
 }
 
-html[data-bg-theme="rose"] {
-  --app-bg: #fff7f7;
-  --app-bg-soft: rgba(255, 247, 247, 0.92);
-  --app-sidebar-bg: rgba(255, 255, 255, 0.94);
-  --app-bottom-bg: rgba(255, 255, 255, 0.94);
-  --app-active-bg: #ffe4e6;
-  --app-active-text: #be123c;
+html[data-bg-theme="sky"]:not(.dark) {
+  --app-bg: #f2f7fd;
+  --app-bg-soft: rgba(242, 247, 253, 0.86);
 }
 
-html[data-bg-theme="warm"] {
-  --app-bg: #fbfaf6;
-  --app-bg-soft: rgba(251, 250, 246, 0.92);
-  --app-sidebar-bg: rgba(255, 255, 255, 0.94);
-  --app-bottom-bg: rgba(255, 255, 255, 0.94);
-  --app-active-bg: #fef3c7;
-  --app-active-text: #92400e;
+html[data-bg-theme="rose"]:not(.dark) {
+  --app-bg: #fbf5f6;
+  --app-bg-soft: rgba(251, 245, 246, 0.86);
+}
+
+html[data-bg-theme="warm"]:not(.dark) {
+  --app-bg: #faf8f2;
+  --app-bg-soft: rgba(250, 248, 242, 0.86);
+}
+
+/* 背景ティント（ダーク時はわずかに色味を変える） */
+html.dark[data-bg-theme="mint"] {
+  --app-bg: #0e1512;
+  --app-bg-soft: rgba(14, 21, 18, 0.82);
+}
+
+html.dark[data-bg-theme="sky"] {
+  --app-bg: #0d121b;
+  --app-bg-soft: rgba(13, 18, 27, 0.82);
+}
+
+html.dark[data-bg-theme="rose"] {
+  --app-bg: #161014;
+  --app-bg-soft: rgba(22, 16, 20, 0.82);
+}
+
+html.dark[data-bg-theme="warm"] {
+  --app-bg: #14120d;
+  --app-bg-soft: rgba(20, 18, 13, 0.82);
 }
 
 @layer base {
@@ -79,13 +325,16 @@ html[data-bg-theme="warm"] {
     @apply min-h-screen overflow-x-hidden text-slate-900 antialiased;
     background: var(--app-bg);
     font-family:
-      ui-sans-serif,
-      system-ui,
       -apple-system,
       BlinkMacSystemFont,
       "Segoe UI",
+      "Hiragino Sans",
+      "Hiragino Kaku Gothic ProN",
+      "Noto Sans JP",
+      Meiryo,
       sans-serif;
     -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.25s ease;
   }
 
   button,
@@ -98,14 +347,71 @@ html[data-bg-theme="warm"] {
   a {
     @apply text-inherit no-underline;
   }
+
+  ::selection {
+    background: rgb(var(--cc-indigo-200));
+    color: rgb(var(--cc-slate-900));
+  }
+
+  /* 控えめなカスタムスクロールバー */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--cc-slate-300)) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    border-radius: 8px;
+    background: rgb(var(--cc-slate-300));
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
 }
 
 @layer components {
   .app-card {
-    @apply rounded-2xl border border-slate-200/80 bg-white shadow-sm;
+    @apply rounded-2xl border border-slate-200/80 bg-white;
+    box-shadow: var(--shadow-card);
   }
 
   .app-surface {
-    @apply rounded-3xl border border-slate-200/80 bg-white shadow-sm;
+    @apply rounded-3xl border border-slate-200/80 bg-white;
+    box-shadow: var(--shadow-card);
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: cc-fade-in 0.3s ease both;
+  }
+
+  .animate-rise {
+    animation: cc-rise 0.35s cubic-bezier(0.21, 0.9, 0.35, 1) both;
+  }
+}
+
+@keyframes cc-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cc-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

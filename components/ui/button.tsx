@@ -12,11 +12,11 @@ type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 };
 
 const variantClass: Record<ButtonVariant, string> = {
-  primary: "bg-blue-600 text-white shadow-sm hover:bg-blue-700",
-  secondary: "bg-slate-100 text-slate-900 hover:bg-slate-200",
-  outline: "border border-slate-200 bg-white text-slate-700 shadow-sm hover:bg-slate-50 hover:text-slate-950",
+  primary: "bg-primary text-primary-foreground shadow-sm hover:bg-primary/90 active:bg-primary/95",
+  secondary: "bg-slate-100 text-slate-900 hover:bg-slate-200/80",
+  outline: "border border-slate-200 bg-white text-slate-700 shadow-sm hover:border-slate-300 hover:bg-slate-50 hover:text-slate-950",
   ghost: "text-slate-600 hover:bg-slate-100 hover:text-slate-950",
-  destructive: "bg-red-600 text-white shadow-sm hover:bg-red-700",
+  destructive: "bg-red-600 text-red-50 shadow-sm hover:bg-red-700",
 };
 
 const sizeClass: Record<ButtonSize, string> = {
@@ -35,8 +35,9 @@ export function Button({
   ...props
 }: ButtonProps) {
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 rounded-xl font-medium transition disabled:pointer-events-none disabled:opacity-50",
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30 focus-visible:ring-offset-2",
+    "inline-flex select-none items-center justify-center gap-2 rounded-lg font-medium transition-all duration-150",
+    "active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50",
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
     variantClass[variant],
     sizeClass[size],
     className,

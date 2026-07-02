@@ -8,7 +8,13 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 
-export function LogoutButton() {
+type LogoutButtonProps = {
+  className?: string;
+  variant?: "outline" | "ghost";
+  iconOnly?: boolean;
+};
+
+export function LogoutButton({ className, variant = "outline", iconOnly = false }: LogoutButtonProps) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
 
@@ -33,9 +39,16 @@ export function LogoutButton() {
   }
 
   return (
-    <Button disabled={loading} onClick={handleLogout} variant="outline">
+    <Button
+      className={className}
+      disabled={loading}
+      onClick={handleLogout}
+      size={iconOnly ? "icon" : "md"}
+      title="ログアウト"
+      variant={variant}
+    >
       <LogOut className="h-4 w-4" />
-      {loading ? "ログアウト中..." : "ログアウト"}
+      {iconOnly ? null : loading ? "ログアウト中..." : "ログアウト"}
     </Button>
   );
 }

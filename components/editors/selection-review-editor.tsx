@@ -169,7 +169,7 @@ export function SelectionReviewEditor({ companyId, userId }: SelectionReviewEdit
     <div className="space-y-5">
       <form className="rounded-md border bg-slate-50 p-4" onSubmit={createReview}>
         <div className="flex items-center gap-2 font-semibold">
-          <Plus className="h-4 w-4 text-blue-700" />
+          <Plus className="h-4 w-4 text-primary" />
           レビューを追加
         </div>
         <div className="mt-4 grid gap-4 md:grid-cols-4">

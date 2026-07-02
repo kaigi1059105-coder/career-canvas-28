@@ -33,7 +33,7 @@ export function InternshipPostCard({ post, saving, registered, matchedTags, onAd
             {post.industry} / {post.role}
           </p>
         </div>
-        <div className="flex items-center gap-2 text-xs font-medium text-blue-700">
+        <div className="flex items-center gap-2 text-xs font-medium text-primary">
           <RadioTower className="h-4 w-4" />
           {post.sourceName}
         </div>

@@ -119,8 +119,8 @@ export function FocusPage() {
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <div className="flex items-center gap-2">
-              <Sunrise className="h-5 w-5 text-blue-700" />
-              <p className="text-sm font-medium text-blue-700">Morning Focus</p>
+              <Sunrise className="h-5 w-5 text-primary" />
+              <p className="text-sm font-medium text-primary">Morning Focus</p>
             </div>
             <h2 className="mt-2 text-3xl font-semibold tracking-tight text-slate-950">今日の優先対応</h2>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
@@ -159,7 +159,7 @@ export function FocusPage() {
               <h3 className="text-lg font-semibold text-slate-950">応募ポートフォリオ警告</h3>
               <p className="mt-1 text-sm text-slate-500">応募バランスの偏りを確認します。</p>
             </div>
-            <Target className="h-5 w-5 text-blue-700" />
+            <Target className="h-5 w-5 text-primary" />
           </div>
 
           <div className="mt-4 grid grid-cols-3 gap-2">
@@ -189,7 +189,7 @@ export function FocusPage() {
         <div className="flex items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <ClipboardCheck className="h-5 w-5 text-blue-700" />
+              <ClipboardCheck className="h-5 w-5 text-primary" />
               <h3 className="text-lg font-semibold text-slate-950">面接直前モード</h3>
             </div>
             <p className="mt-1 text-sm text-slate-500">3日以内の面接/GD予定と、未完了のチェック項目を表示します。</p>
@@ -208,7 +208,7 @@ export function FocusPage() {
 
       <Card className="p-5">
         <div className="flex items-center gap-2">
-          <CheckCircle2 className="h-5 w-5 text-blue-700" />
+          <CheckCircle2 className="h-5 w-5 text-primary" />
           <h3 className="text-lg font-semibold text-slate-950">応募判断別に整理</h3>
         </div>
         <div className="mt-4 grid gap-4 lg:grid-cols-4">
@@ -221,7 +221,7 @@ export function FocusPage() {
               <div className="mt-3 space-y-2">
                 {group.companies.slice(0, 5).map((company) => (
                   <Link
-                    className="block rounded-xl bg-white px-3 py-2 text-sm font-medium text-slate-800 shadow-sm transition hover:text-blue-700"
+                    className="block rounded-xl bg-white px-3 py-2 text-sm font-medium text-slate-800 shadow-sm transition hover:text-primary"
                     href={`/companies/${company.id}`}
                     key={company.id}
                   >
@@ -281,7 +281,7 @@ function InterviewPrepCard({ item }: { item: InterviewPrepFocus }) {
     <article className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <Link className="font-semibold text-slate-950 transition hover:text-blue-700" href={`/companies/${item.company.id}`}>
+          <Link className="font-semibold text-slate-950 transition hover:text-primary" href={`/companies/${item.company.id}`}>
             {item.company.name}
           </Link>
           <p className="mt-1 text-sm text-slate-500">

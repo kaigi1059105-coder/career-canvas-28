@@ -143,7 +143,7 @@ export function CalendarListView({
 }
 
 function EventIcon({ type }: { type: CalendarEvent["type"] }) {
-  const className = "mt-1 h-4 w-4 shrink-0 text-blue-700";
+  const className = "mt-1 h-4 w-4 shrink-0 text-primary";
   if (type === "task") return <CheckSquare className={className} />;
   if (type === "reminder") return <Bell className={className} />;
   return <CalendarClock className={className} />;

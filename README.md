@@ -59,8 +59,9 @@ RLSは `auth.uid()` と各テーブルの `user_id` を照合し、自分のデ�
 
 - Googleカレンダー: 追加リンクで手動登録
 - ICS: ファイルダウンロードで手動登録
-- メール通知: 将来拡張
-- LINE通知: 将来拡張
+- アプリ内通知: トップバーの通知ベルに、期限が来たリマインドを表示
+- メール通知: 将来拡張（Resend等のメールAPIキー設定後に有効化予定）
+- LINE通知: 将来拡張（LINE Messaging APIのチャネル設定後に有効化予定）
 
 将来の外部連携用に、以下の環境変数を `.env.example` に用意しています。
 
@@ -75,12 +76,18 @@ LINE_CHANNEL_SECRET=
 
 AI生成は `/api/ai/generate` の Route Handler でサーバー側実行します。APIキーはクライアントへ渡しません。
 
+Claude（Anthropic）とOpenAIの両方に対応しています。`ANTHROPIC_API_KEY` が設定されていればClaudeを優先し、なければ `OPENAI_API_KEY` を使います。
+
 ```bash
+# どちらか片方でOK
+ANTHROPIC_API_KEY=
+ANTHROPIC_MODEL=claude-opus-4-8
+
 OPENAI_API_KEY=
 OPENAI_MODEL=gpt-4o-mini
 ```
 
-`OPENAI_API_KEY` が未設定、またはAPI呼び出しに失敗した場合はモック結果を返します。
+どちらのキーも未設定、またはAPI呼び出しに失敗した場合はモック結果を返します（アプリは止まりません）。
 
 ## CSVインポート形式
 
@@ -148,7 +155,8 @@ PWA用のアイコンは以下に置いています。
 
 - `npm run typecheck`
 - `npm run lint`
+- `npm run test`（Vitestによる計算ロジックのテスト）
 - `npm run build`
 
-計算ロジックは `lib/utils` に純粋関数として分離し、将来的にVitestでテストしやすい形にしています。
+計算ロジックは `lib/utils` に純粋関数として分離し、`tests/` 配下のVitestでテストしています（優先度スコア、締切危険度、日付計算、CSV取り込み）。
 詳しいテスト方針は `docs/quality-check.md` に整理しています。

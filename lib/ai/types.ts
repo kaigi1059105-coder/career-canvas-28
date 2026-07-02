@@ -60,7 +60,7 @@ export const AI_GENERATION_KINDS = [
   { value: "win_strategy", label: "勝ち筋メモ補助" },
 ] as const satisfies readonly { value: AiGenerationKind; label: string }[];
 
-export type AiGenerationProvider = "openai" | "mock";
+export type AiGenerationProvider = "anthropic" | "openai" | "mock";
 
 export type AiGenerateRequest = {
   kind: AiGenerationKind;

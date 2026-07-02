@@ -74,7 +74,7 @@ export function CalendarPageClient() {
   return (
     <section className="mx-auto max-w-6xl space-y-5">
       <div>
-        <p className="text-sm font-medium text-blue-700">Phase 2</p>
+        <p className="text-sm font-medium text-primary">Deadlines</p>
         <h2 className="mt-1 text-2xl font-semibold tracking-normal text-slate-950">締切リスト</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           本格的な月表示は後回しにし、締切・NEXTアクション・タスク・リマインドを日付順で表示します。

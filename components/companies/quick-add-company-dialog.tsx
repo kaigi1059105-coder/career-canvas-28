@@ -44,10 +44,11 @@ const initialForm: QuickAddCompanyInput = {
 type QuickAddCompanyDialogProps = {
   onCreate: (input: QuickAddCompanyInput) => Promise<void>;
   triggerClassName?: string;
+  defaultOpen?: boolean;
 };
 
-export function QuickAddCompanyDialog({ onCreate, triggerClassName }: QuickAddCompanyDialogProps) {
-  const [open, setOpen] = useState(false);
+export function QuickAddCompanyDialog({ onCreate, triggerClassName, defaultOpen = false }: QuickAddCompanyDialogProps) {
+  const [open, setOpen] = useState(defaultOpen);
   const [saving, setSaving] = useState(false);
   const [form, setForm] = useState<QuickAddCompanyInput>(initialForm);
 
@@ -87,8 +88,8 @@ export function QuickAddCompanyDialog({ onCreate, triggerClassName }: QuickAddCo
       </Button>
 
       {open ? (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/40 p-0 backdrop-blur-sm sm:items-center sm:p-4">
-          <div className="max-h-[92svh] w-full max-w-xl overflow-hidden rounded-t-3xl bg-white shadow-canvas sm:rounded-3xl">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-[rgba(8,10,16,0.55)] p-0 backdrop-blur-sm sm:items-center sm:p-4">
+          <div className="animate-rise max-h-[92svh] w-full max-w-xl overflow-hidden rounded-t-3xl border border-slate-200/70 bg-white shadow-pop sm:rounded-2xl">
             <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
               <div>
                 <h2 className="text-lg font-semibold text-slate-950">企業をクイック追加</h2>

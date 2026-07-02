@@ -157,7 +157,7 @@ export function TaskPageClient() {
   return (
     <section className="mx-auto max-w-6xl space-y-5">
       <div>
-        <p className="text-sm font-medium text-blue-700">Phase 2</p>
+        <p className="text-sm font-medium text-primary">Tasks</p>
         <h2 className="mt-1 text-2xl font-semibold tracking-normal text-slate-950">タスク管理</h2>
         <p className="mt-2 text-sm text-muted-foreground">企業に紐づく作業を、今日・明日まで・今週・期限切れで絞り込めます。</p>
       </div>
@@ -170,7 +170,7 @@ export function TaskPageClient() {
 
       <form className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm" onSubmit={handleCreateTask}>
         <div className="flex items-center gap-2">
-          <Plus className="h-4 w-4 text-blue-700" />
+          <Plus className="h-4 w-4 text-primary" />
           <h3 className="font-semibold">タスクを追加</h3>
         </div>
         <div className="mt-4 grid gap-4 md:grid-cols-2">

@@ -25,7 +25,7 @@ export function IndustryGuideCard({ industry }: { industry: string | null | unde
   return (
     <div className="rounded-2xl border border-blue-100 bg-blue-50/60 p-4">
       <div className="flex items-start gap-3">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-blue-700 shadow-sm">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-primary shadow-sm">
           <BookOpenText className="h-4 w-4" />
         </div>
         <div>

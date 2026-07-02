@@ -1,3 +1,5 @@
+import Anthropic from "@anthropic-ai/sdk";
+
 import { getMockCompanyAnalysis } from "@/lib/ai/mock-company-analysis";
 import { buildAiPrompt } from "@/lib/ai/prompts";
 import type {
@@ -30,13 +32,23 @@ const fallbackTexts: Record<AiGenerateRequest["kind"], string> = {
 };
 
 export async function generateAiContent(input: AiGenerateRequest): Promise<AiGenerateResponse> {
-  const apiKey = process.env.OPENAI_API_KEY;
+  const anthropicApiKey = process.env.ANTHROPIC_API_KEY;
+  const openAiApiKey = process.env.OPENAI_API_KEY;
   const mode = input.mode ?? "quick_3min";
 
-  if (!apiKey) {
-    return createMockResponse(input, mode, "OPENAI_API_KEY が未設定のため、モック結果を表示しています。");
+  if (anthropicApiKey) {
+    return generateWithAnthropic(input, mode, anthropicApiKey);
   }
 
+  if (!openAiApiKey) {
+    return createMockResponse(
+      input,
+      mode,
+      "ANTHROPIC_API_KEY / OPENAI_API_KEY が未設定のため、モック結果を表示しています。",
+    );
+  }
+
+  const apiKey = openAiApiKey;
   const { instructions, prompt } = buildAiPrompt(input);
 
   try {
@@ -66,6 +78,50 @@ export async function generateAiContent(input: AiGenerateRequest): Promise<AiGen
       provider: "openai",
       output,
       analysis: input.kind === "company_analysis" ? parseCompanyAnalysis(input.companyName || "対象企業", mode, output) : undefined,
+    };
+  } catch {
+    return createMockResponse(input, mode, "AI生成中にエラーが発生したため、モック結果を表示しています。");
+  }
+}
+
+async function generateWithAnthropic(
+  input: AiGenerateRequest,
+  mode: CompanyAnalysisMode,
+  apiKey: string,
+): Promise<AiGenerateResponse> {
+  const { instructions, prompt } = buildAiPrompt(input);
+
+  try {
+    const client = new Anthropic({ apiKey });
+    const message = await client.messages.create({
+      model: process.env.ANTHROPIC_MODEL || "claude-opus-4-8",
+      max_tokens: 2000,
+      system: instructions,
+      messages: [{ role: "user", content: prompt }],
+    });
+
+    if (message.stop_reason === "refusal") {
+      return createMockResponse(input, mode, "AIが応答を生成できなかったため、モック結果を表示しています。");
+    }
+
+    const output = message.content
+      .filter((block): block is Anthropic.TextBlock => block.type === "text")
+      .map((block) => block.text)
+      .join("\n")
+      .trim();
+
+    if (!output) {
+      return createMockResponse(input, mode, "AIの応答が空だったため、モック結果を表示しています。");
+    }
+
+    return {
+      kind: input.kind,
+      provider: "anthropic",
+      output,
+      analysis:
+        input.kind === "company_analysis"
+          ? parseCompanyAnalysis(input.companyName || "対象企業", mode, output)
+          : undefined,
     };
   } catch {
     return createMockResponse(input, mode, "AI生成中にエラーが発生したため、モック結果を表示しています。");

@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
 import { DeadlineCard } from "@/components/dashboard/deadline-card";
+import { WelcomeGuide } from "@/components/onboarding/welcome-guide";
 import { DashboardCard } from "@/components/dashboard/dashboard-card";
 import { ReminderManager, type ReminderInput } from "@/components/dashboard/reminder-manager";
 import { TodayTaskCard } from "@/components/dashboard/today-task-card";
@@ -172,7 +173,7 @@ export function DashboardPageClient() {
     <section className="space-y-6">
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <p className="text-sm font-medium text-blue-700">Dashboard</p>
+          <p className="text-sm font-medium text-primary">Dashboard</p>
           <h2 className="mt-1 text-3xl font-semibold tracking-tight text-slate-950">今日の次アクションを迷わない</h2>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
             締切、タスク、リマインド、放置企業をまとめて見て、今日やることだけに集中できます。
@@ -200,11 +201,13 @@ export function DashboardPageClient() {
         </Card>
       ) : null}
 
-      <Card className="overflow-hidden border-blue-100 bg-gradient-to-br from-white to-blue-50/70 p-5">
+      {companies.length === 0 && !configError ? <WelcomeGuide /> : null}
+
+      <Card className="overflow-hidden border-indigo-100 bg-gradient-to-br from-white to-indigo-50/60 p-5">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <div className="flex items-center gap-2">
-              <Sunrise className="h-5 w-5 text-blue-700" />
+              <Sunrise className="h-5 w-5 text-primary" />
               <h3 className="text-lg font-semibold text-slate-950">今日これだけやればいい</h3>
             </div>
             <p className="mt-1 text-sm text-slate-500">危険度、志望度、NEXT期限、放置日数から上位だけ表示しています。</p>
@@ -220,7 +223,7 @@ export function DashboardPageClient() {
             </p>
           ) : (
             dashboard.dailyFocusItems.map((item) => (
-              <Link className="rounded-2xl border border-blue-100 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md" href={item.href} key={item.id}>
+              <Link className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card transition-all duration-150 hover:-translate-y-0.5 hover:shadow-pop" href={item.href} key={item.id}>
                 <Badge tone={item.tone}>{item.kind}</Badge>
                 <p className="mt-3 font-semibold text-slate-950">{item.title}</p>
                 <p className="mt-1 line-clamp-2 text-sm leading-6 text-slate-500">{item.detail}</p>
@@ -245,7 +248,7 @@ export function DashboardPageClient() {
               <h3 className="text-lg font-semibold text-slate-950">応募ポートフォリオ</h3>
               <p className="mt-1 text-sm text-slate-500">本命、チャレンジ、妥当、安全、練習の偏りを確認します。</p>
             </div>
-            <Target className="h-5 w-5 text-blue-700" />
+            <Target className="h-5 w-5 text-primary" />
           </div>
           <div className="mt-4 grid gap-2 sm:grid-cols-3">
             <MiniStat label="本命" value={dashboard.portfolio.buckets.favorite} />
@@ -310,7 +313,7 @@ export function DashboardPageClient() {
               <h3 className="text-lg font-semibold text-slate-950">優先度が高い企業</h3>
               <p className="mt-1 text-sm text-slate-500">志望度、締切、選考フェーズ、放置日数から自動計算しています。</p>
             </div>
-            <Gauge className="h-5 w-5 text-blue-700" />
+            <Gauge className="h-5 w-5 text-primary" />
           </div>
           <div className="mt-4 space-y-3">
             {dashboard.highPriority.length === 0 ? (

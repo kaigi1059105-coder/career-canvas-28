@@ -38,7 +38,7 @@ export function TaskItem({
           <h3 className="mt-2 font-semibold text-slate-950">{task.title}</h3>
           {company ? (
             <Link
-              className="mt-2 inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:bg-blue-50 hover:text-blue-700"
+              className="mt-2 inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:bg-blue-50 hover:text-primary"
               href={`/companies/${company.id}`}
             >
               {company.name}
