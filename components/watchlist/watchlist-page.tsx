@@ -166,7 +166,7 @@ export function WatchlistPage() {
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <div className="flex items-center gap-2">
-              <Star className="h-5 w-5 text-blue-700" />
+              <Star className="h-5 w-5 text-primary" />
               <h2 className="text-xl font-semibold">応募候補と待ち状態</h2>
             </div>
             <p className="mt-2 text-sm text-muted-foreground">
@@ -245,7 +245,7 @@ function WatchCompanyRow({ company }: { company: Company }) {
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <Link className="font-semibold text-slate-950 hover:text-blue-700" href={`/companies/${company.id}`}>
+            <Link className="font-semibold text-slate-950 hover:text-primary" href={`/companies/${company.id}`}>
               {company.name}
             </Link>
             <StatusBadge status={company.selection_status} />

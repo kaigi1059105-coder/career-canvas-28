@@ -15,7 +15,7 @@ import { buildCompanyAnalysisPayload, buildStrategyNotePayload, buildWinStrategy
 import { getMockCompanyAnalysis, getMockCompetitiveComparison } from "@/lib/ai/mock-company-analysis";
 import { COMPANY_ANALYSIS_MODES, type CompanyAnalysisMode, type MockCompanyAnalysis, type MockCompetitiveComparison } from "@/lib/ai/types";
 import type { Option } from "@/lib/constants";
-import { createClient } from "@/lib/supabase/client";
+import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import type { Company } from "@/types/company";
 
 export function MockAIAnalysisPanel() {
@@ -33,6 +33,10 @@ export function MockAIAnalysisPanel() {
 
   useEffect(() => {
     async function fetchCompanies() {
+      if (!isSupabaseConfigured) {
+        setLoadingCompanies(false);
+        return;
+      }
       setLoadingCompanies(true);
       const supabase = createClient();
       const {
@@ -180,7 +184,7 @@ export function MockAIAnalysisPanel() {
     <div className="space-y-5">
       <form className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" onSubmit={handleSubmit}>
         <div className="flex items-center gap-2">
-          <Bot className="h-5 w-5 text-blue-700" />
+          <Bot className="h-5 w-5 text-primary" />
           <div>
             <h2 className="text-xl font-semibold">AI企業分析モック</h2>
             <p className="mt-1 text-sm text-muted-foreground">MVPでは固定サンプルを返します。API接続はまだ行いません。</p>
@@ -221,7 +225,7 @@ export function MockAIAnalysisPanel() {
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-sm font-medium text-blue-700">分析結果</p>
+                <p className="text-sm font-medium text-primary">分析結果</p>
                 <h3 className="mt-1 text-2xl font-semibold">{analysis.companyName}</h3>
               </div>
               <Badge tone="emerald">{COMPANY_ANALYSIS_MODES.find((item) => item.value === analysis.mode)?.label}</Badge>
@@ -253,7 +257,7 @@ export function MockAIAnalysisPanel() {
       ) : (
         <div className="rounded-md border border-dashed bg-slate-50 p-6 text-sm text-muted-foreground">
           <div className="flex items-center gap-2 font-medium text-slate-800">
-            <Sparkles className="h-4 w-4 text-blue-700" />
+            <Sparkles className="h-4 w-4 text-primary" />
             企業名を入力して分析すると、ここにモック結果が表示されます。
           </div>
         </div>

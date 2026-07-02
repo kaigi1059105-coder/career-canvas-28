@@ -121,7 +121,7 @@ export function RecommendationsPage() {
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <div className="flex items-center gap-2">
-              <Sparkles className="h-5 w-5 text-blue-700" />
+              <Sparkles className="h-5 w-5 text-primary" />
               <h2 className="text-xl font-semibold">おすすめ企業モック</h2>
             </div>
             <p className="mt-2 text-sm text-muted-foreground">

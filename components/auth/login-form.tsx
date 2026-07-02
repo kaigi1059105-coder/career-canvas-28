@@ -96,14 +96,15 @@ export function LoginForm() {
   }
 
   return (
-    <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-canvas">
+    <div className="animate-rise w-full rounded-2xl border border-slate-200/80 bg-white p-6 shadow-pop sm:p-8">
       <div className="mb-6">
-        <p className="text-sm font-medium text-blue-700">Career Canvas 28</p>
-        <h1 className="mt-2 text-2xl font-semibold tracking-normal text-slate-950">
-          {mode === "login" ? "ログイン" : "サインアップ"}
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-950">
+          {mode === "login" ? "おかえりなさい" : "アカウントを作成"}
         </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          企業・タスク・ESメモをユーザーごとに分離して管理します。
+        <p className="mt-2 text-sm leading-6 text-slate-500">
+          {mode === "login"
+            ? "メールアドレスとパスワードでログインしてください。"
+            : "無料で使えます。名前・メールアドレス・パスワードを入れるだけで、あなた専用の就活管理スペースができます。"}
         </p>
       </div>
 
@@ -157,15 +158,29 @@ export function LoginForm() {
         </Button>
       </form>
 
-      <div className="mt-4 text-center text-sm">
+      <div className="mt-6 border-t border-slate-100 pt-5 text-center text-sm text-slate-500">
         {mode === "login" ? (
-          <button className="font-medium text-blue-700 transition hover:text-blue-900" onClick={() => setMode("signup")} type="button">
-            アカウントを作成する
-          </button>
+          <>
+            はじめて使う方は{" "}
+            <button
+              className="font-semibold text-primary transition-colors hover:opacity-80"
+              onClick={() => setMode("signup")}
+              type="button"
+            >
+              アカウントを作成
+            </button>
+          </>
         ) : (
-          <button className="font-medium text-blue-700 transition hover:text-blue-900" onClick={() => setMode("login")} type="button">
-            ログインに戻る
-          </button>
+          <>
+            すでにアカウントがある方は{" "}
+            <button
+              className="font-semibold text-primary transition-colors hover:opacity-80"
+              onClick={() => setMode("login")}
+              type="button"
+            >
+              ログイン
+            </button>
+          </>
         )}
       </div>
     </div>

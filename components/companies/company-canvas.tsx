@@ -330,7 +330,7 @@ export function CompanyCanvas({ companyId }: CompanyCanvasProps) {
           <div className="border-b border-slate-100 pb-6">
             <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
               <div>
-                <p className="text-sm font-medium text-blue-700">企業別キャンバス</p>
+                <p className="text-sm font-medium text-primary">企業別キャンバス</p>
                 <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-950 md:text-4xl">{company.name}</h2>
                 <p className="mt-2 text-sm text-slate-500">{[company.industry, company.role].filter(Boolean).join(" / ") || "業界・職種未設定"}</p>
                 <p className="mt-4 max-w-2xl rounded-2xl bg-slate-50 px-4 py-3 text-sm font-medium leading-6 text-slate-800">
@@ -370,7 +370,7 @@ export function CompanyCanvas({ companyId }: CompanyCanvasProps) {
             <div className="mt-4 rounded-2xl border border-blue-100 bg-blue-50/60 p-4">
               <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                 <div>
-                  <p className="text-xs font-medium text-blue-700">マイページ情報</p>
+                  <p className="text-xs font-medium text-primary">マイページ情報</p>
                   <div className="mt-2 grid gap-2 text-sm text-slate-700 md:grid-cols-3">
                     <p><span className="font-medium text-slate-950">ID: </span>{linkInfo?.mypage_login_id || "未入力"}</p>
                     <p><span className="font-medium text-slate-950">メール: </span>{linkInfo?.registered_email || "未入力"}</p>

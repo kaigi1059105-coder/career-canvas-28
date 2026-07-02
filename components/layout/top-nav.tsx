@@ -6,6 +6,7 @@ import { Plus } from "lucide-react";
 
 import { LogoutButton } from "@/components/auth/logout-button";
 import { BackgroundThemeControl, ThemeModeToggle } from "@/components/layout/background-theme-control";
+import { NotificationBell } from "@/components/layout/notification-bell";
 import { Button } from "@/components/ui/button";
 
 const titleByPath = [
@@ -43,6 +44,7 @@ export function TopNav() {
           </p>
         </div>
         <div className="flex shrink-0 items-center gap-1.5">
+          <NotificationBell />
           <ThemeModeToggle />
           <BackgroundThemeControl className="hidden sm:block" />
           <div className="mx-1 hidden h-5 w-px bg-slate-200 sm:block" />

@@ -173,7 +173,7 @@ export function EsLibraryPage() {
     <div className="space-y-5">
       <form className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" onSubmit={createItem}>
         <div className="flex items-center gap-2">
-          <BookOpenText className="h-5 w-5 text-blue-700" />
+          <BookOpenText className="h-5 w-5 text-primary" />
           <h2 className="text-lg font-semibold">ES素材を追加</h2>
         </div>
         <div className="mt-4 grid gap-4 md:grid-cols-[1fr_220px_140px]">

@@ -79,7 +79,7 @@ export function CompanyTable({ companies, deletingId, savingCellKey, onDelete, o
                   >
                     <td className="max-w-[210px] px-3 py-2.5">
                       <Link
-                        className={closed ? "block truncate font-semibold text-slate-600 transition hover:text-slate-900" : "block truncate font-semibold text-slate-950 transition hover:text-blue-700"}
+                        className={closed ? "block truncate font-semibold text-slate-600 transition hover:text-slate-900" : "block truncate font-semibold text-slate-950 transition hover:text-primary"}
                         href={`/companies/${company.id}`}
                       >
                         {company.name}

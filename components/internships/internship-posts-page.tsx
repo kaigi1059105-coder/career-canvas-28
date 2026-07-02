@@ -229,7 +229,7 @@ export function InternshipPostsPage() {
       <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
         <form className="space-y-4" onSubmit={addManualPost}>
           <div className="flex items-center gap-2">
-            <Plus className="h-5 w-5 text-blue-700" />
+            <Plus className="h-5 w-5 text-primary" />
             <h2 className="text-lg font-semibold">手動で候補を追加</h2>
           </div>
           <div className="grid gap-4 md:grid-cols-3">

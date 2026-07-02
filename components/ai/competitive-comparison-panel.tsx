@@ -13,7 +13,7 @@ export function CompetitiveComparisonPanel({ comparison }: CompetitiveComparison
   return (
     <div className="space-y-3">
       <div>
-        <p className="text-sm font-medium text-blue-700">競合比較モック</p>
+        <p className="text-sm font-medium text-primary">競合比較モック</p>
         <h3 className="mt-1 text-lg font-semibold">{comparison.companyName} と比較する観点</h3>
       </div>
       <div className="grid gap-3 md:grid-cols-3">
@@ -21,7 +21,7 @@ export function CompetitiveComparisonPanel({ comparison }: CompetitiveComparison
           <article className="rounded-md border bg-white p-4" key={competitor.name}>
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Building2 className="h-4 w-4 text-blue-700" />
+                <Building2 className="h-4 w-4 text-primary" />
                 <h4 className="font-semibold">{competitor.name}</h4>
               </div>
               <Badge tone="blue">比較</Badge>

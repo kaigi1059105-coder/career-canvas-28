@@ -145,7 +145,7 @@ export function InterviewPrepEditor({ companyId, userId }: InterviewPrepEditorPr
     <div className="space-y-5">
       <form className="rounded-md border bg-slate-50 p-4" onSubmit={createEvent}>
         <div className="flex items-center gap-2 font-semibold">
-          <Plus className="h-4 w-4 text-blue-700" />
+          <Plus className="h-4 w-4 text-primary" />
           面接・GD予定を追加
         </div>
         <div className="mt-4 grid gap-4 md:grid-cols-[1fr_220px]">

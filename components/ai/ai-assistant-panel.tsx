@@ -12,7 +12,7 @@ import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { AI_GENERATION_KINDS, type AiGenerateResponse, type AiGenerationKind } from "@/lib/ai/types";
 import type { Option } from "@/lib/constants";
-import { createClient } from "@/lib/supabase/client";
+import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import type { Company } from "@/types/company";
 import type { EsLibraryItemInsert } from "@/types/es";
 import type { CompanyAnalysisInsert, WinStrategyNoteInsert } from "@/types/strategy";
@@ -31,6 +31,7 @@ export function AiAssistantPanel() {
 
   useEffect(() => {
     async function fetchCompanies() {
+      if (!isSupabaseConfigured) return;
       const supabase = createClient();
       const {
         data: { user },
@@ -197,7 +198,7 @@ export function AiAssistantPanel() {
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
       <div className="flex items-start gap-3">
-        <div className="rounded-md bg-blue-50 p-2 text-blue-700">
+        <div className="rounded-md bg-blue-50 p-2 text-primary">
           <Bot className="h-5 w-5" />
         </div>
         <div>
@@ -255,8 +256,8 @@ export function AiAssistantPanel() {
         <div className="mt-5 rounded-md border bg-slate-50 p-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <Badge tone={result.provider === "openai" ? "emerald" : "amber"}>
-                {result.provider === "openai" ? "OpenAI" : "モック"}
+              <Badge tone={result.provider === "mock" ? "amber" : "emerald"}>
+                {result.provider === "anthropic" ? "Claude" : result.provider === "openai" ? "OpenAI" : "モック"}
               </Badge>
               <span className="text-sm font-medium">生成結果</span>
             </div>
